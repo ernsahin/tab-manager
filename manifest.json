@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Collections Manager",
+  "version": "1.0.0",
+  "description": "Manage your tabs with collections, notes, and progress tracking",
+  "permissions": [
+    "tabs",
+    "storage",
+    "commands",
+    "notifications",
+    "sidePanel"
+  ],
+  "commands": {
+    "quick-save": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S"
+      },
+      "description": "Quick save current tabs"
+    },
+    "open-manager": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+T"
+      },
+      "description": "Open tab manager"
+    },
+    "restore-last": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+R"
+      },
+      "description": "Restore last collection"
+    }
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tab Collections Manager",
+    "default_icon": {
+      "16": "icon.png",
+      "32": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["manager.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
